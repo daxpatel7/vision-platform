@@ -1,0 +1,8 @@
+data/
+.env
+*.pt
+__pycache__/
+.venv/
+runs/
+output.jpg
+*.png
