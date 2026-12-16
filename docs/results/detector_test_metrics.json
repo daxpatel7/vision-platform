@@ -1,0 +1,28 @@
+{
+  "quick_test": false,
+  "test_precision": 0.9466504079649788,
+  "test_recall": 0.9178079021743498,
+  "test_mAP50": 0.9626302754639249,
+  "test_mAP50_95": 0.7838186958527925,
+  "false_alarm_rate_conf_0.25": 0.03333333333333333,
+  "false_alarm_rate_conf_0.50": 0.0,
+  "negative_test_images": 60,
+  "split_counts": {
+    "train": {
+      "rf10": 2560,
+      "zyh": 20265,
+      "coco": 480
+    },
+    "val": {
+      "rf10": 320,
+      "zyh": 2533,
+      "coco": 60
+    },
+    "test": {
+      "rf10": 320,
+      "zyh": 2533,
+      "coco": 60
+    }
+  },
+  "minutes": 121.6
+}
