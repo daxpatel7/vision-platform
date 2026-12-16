@@ -1,0 +1,22 @@
+{
+  "quick_test": false,
+  "test_fruit_acc": 0.9846454494695701,
+  "test_state_acc": 0.9840871021775545,
+  "fruits": [
+    "Apple",
+    "Banana",
+    "Grape",
+    "Guava",
+    "Jujube",
+    "Kaki",
+    "Lime",
+    "Mango",
+    "Orange",
+    "Papaya",
+    "Peach",
+    "Pear",
+    "Pomegranate",
+    "Strawberry",
+    "Watermelon"
+  ]
+}
