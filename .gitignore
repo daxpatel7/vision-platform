@@ -11,3 +11,5 @@ models/
 __results__files/
 output_*.jpg
 !docs/**/*.png
+
+output_compare/

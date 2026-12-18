@@ -12,6 +12,7 @@ from PIL import Image, ImageOps
 
 from core.registry import get_module, list_modules
 from core.utils import draw_detections, summarize
+from modules.freshness_classifier.explain import explain_state
 
 MODE_NAMES = {
     "pipeline": "Detector + Classifier",
@@ -20,6 +21,7 @@ MODE_NAMES = {
 }
 MAX_CARDS = 12
 LOW_CONFIDENCE = 0.70
+SHOW_EXPLANATIONS = True   # Grad-CAM heatmap under every fruit card (a little slower)
 
 st.set_page_config(page_title="Fruit Freshness Detector", page_icon="🍎", layout="wide")
 
@@ -49,6 +51,8 @@ def render_card(column, image, det):
         x1, y1, x2, y2 = (int(v) for v in det["box"])
         st.image(image.crop((x1, y1, x2, y2)), use_container_width=True)
         st.markdown(f"**{fruit}** &nbsp; {badge(state)}", unsafe_allow_html=True)
+        if "freshness_score" in det:
+            st.markdown(f'Freshness score: **{det["freshness_score"]}/100**')
         st.progress(min(max(float(det["confidence"]), 0.0), 1.0),
                     text=f'Confidence {det["confidence"]:.0%}')
         if det["confidence"] < LOW_CONFIDENCE:
@@ -63,6 +67,11 @@ def render_card(column, image, det):
             st.caption(f"⚠️ Fruit type is uncertain (best guess: {guess[0]}, {guess[1]:.0%}).")
         if det.get("evaluated") is False:
             st.caption("ℹ️ This fruit type was not evaluated on held-out data.")
+        if SHOW_EXPLANATIONS and hasattr(model, "classifier"):
+            with st.expander("Why this result?"):
+                st.image(explain_state(model.classifier, image.crop((x1, y1, x2, y2))),
+                         caption="Warm colours: regions that pushed the model towards its answer",
+                         use_container_width=True)
 
 
 st.title("🍎 Fruit Freshness Detector")
@@ -111,8 +120,8 @@ summary = summarize(detections)
 result_image = draw_detections(image, detections)
 
 if not detections:
-    st.warning("No fruit found. Try a clearer photo with good lighting, "
-               "or lower the minimum detection confidence in the advanced settings.")
+        st.warning("No fruit found. Try a clearer photo with good lighting, or lower the minimum "
+               "detection confidence in the advanced settings. Note: vegetables are not supported yet.")
 else:
     total, rotten = summary["total"], summary["rotten"]
     if rotten == 0:
