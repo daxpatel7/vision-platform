@@ -1,11 +1,13 @@
-ultralytics
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch
 torchvision
-fastapi
-uvicorn
-streamlit
+ultralytics==8.4.236
+streamlit==1.68.0
 pandas
 pillow
-python-multipart
+matplotlib
 pyyaml
+fastapi
+uvicorn
+python-multipart
 python-dotenv
