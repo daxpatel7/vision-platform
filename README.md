@@ -3,6 +3,7 @@
 # 🍎 Fruit Freshness Detector
 
 **Upload a photo. Get the fruit, how fresh it is, and the reason why.**
+👉 **[Try it live](https://vision-platform-dax.streamlit.app/)**
 
 ![Status](https://img.shields.io/badge/status-working%20prototype-orange)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
@@ -11,7 +12,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![Runs on CPU](https://img.shields.io/badge/runs%20on-CPU-success)
-![Demo](https://img.shields.io/badge/live%20demo-coming%20soon-lightgrey)
+[![Live demo](https://img.shields.io/badge/live%20demo-open%20app-brightgreen)](https://vision-platform-dax.streamlit.app/)
 
 [Features](#-features) · [Screenshots](#-screenshots) · [How it works](#-how-it-works) · [Results](#-results) · [Quick start](#-quick-start) · [Limitations](#-limitations) · [Roadmap](#-roadmap)
 
